@@ -1,0 +1,29 @@
+EVOLPER 7.0 — Paquete de prueba PWA
+
+Contenido:
+- index.html: aplicación EVOLPER.
+- manifest.webmanifest: metadatos de instalación.
+- sw.js: caché de recursos para abrir la app sin conexión después de la primera carga.
+- icon.svg: icono.
+
+Antes de sustituir la versión publicada:
+1. Exporta una copia JSON desde EVOLPER 6.1 y guárdala en un lugar privado.
+2. Prueba EVOLPER 7.0 en una copia del sitio o en un entorno de prueba HTTPS.
+3. Comprueba hábitos, diario, objetivos, calendario, exportación e importación.
+4. Conserva los archivos de EVOLPER 6.1 hasta verificar la nueva versión.
+
+Privacidad y alcance:
+- Los datos siguen guardándose localmente en el navegador.
+- No hay cuentas, chat, comunidad online ni sincronización automática.
+- La mini IA sigue siendo un asistente local basado en reglas, no un modelo generativo.
+- No introduzcas datos sensibles de otras personas.
+- El service worker y la instalación PWA requieren HTTPS o localhost.
+
+Cambios de esta versión:
+- Corregido el cálculo de fechas del resumen semanal para usar fecha local.
+- Validación reforzada de archivos de importación y recuperación ante fallos de guardado.
+- Exportación de copias más robusta.
+- Caché PWA versionada y navegación offline mejorada.
+- Actualización de metadatos y versión visible.
+
+Esta versión es una candidata de prueba; no debe considerarse un lanzamiento online completo.

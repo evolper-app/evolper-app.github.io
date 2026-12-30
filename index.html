@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="EVOLPER: hábitos, objetivos, diario y evolución personal.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>EVOLPER 7.0 — Crece a tu ritmo</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2d;--panel2:#172438;--line:#26364d;--text:#edf3fb;--muted:#91a2b9;--accent:#8bb7ff;--accent2:#c3a6ff;--green:#73d6b1;--amber:#f2c879;--red:#ef9292;--pink:#f4a8cf;--radius:18px;--shadow:0 16px 40px #0003}
+*{box-sizing:border-box} :focus-visible{outline:2px solid var(--accent);outline-offset:3px} body{margin:0;background:radial-gradient(circle at 85% 0%,#1b2b48 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.sidebar{background:#0d1726;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#83b7ff,#9d8aff);display:grid;place-items:center;color:#0b1525;font-weight:900;font-size:20px}.brand b{font-size:19px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px}.nav-label{font-size:10px;color:#667991;letter-spacing:1.7px;padding:0 12px;margin:6px 0}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab8ca;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#1b2b42;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--accent)}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0;color:var(--muted);font-size:12px}.main{padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:16px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:700}.topbar h1{font-size:clamp(25px,3vw,34px);margin:4px 0 0;letter-spacing:-.7px}.date{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;align-items:center}.iconbtn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 13px}.btn.primary{background:var(--accent);color:#0a1728;border-color:transparent;font-weight:750}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.iconbtn{width:40px;height:40px}.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.grid.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.grid.two{grid-template-columns:1.25fr .75fr}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(160deg,#142238,#101b2c);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}.card h2,.card h3{margin:0 0 14px}.card h2{font-size:17px}.card h3{font-size:14px}.stat{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.stat .value{font-size:30px;font-weight:750;letter-spacing:-1px;margin-top:8px}.muted{color:var(--muted)}.tiny{font-size:12px}.stat-icon{width:38px;height:38px;border-radius:12px;background:#223753;display:grid;place-items:center;font-size:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 13px}.section-head h2{margin:0;font-size:19px}.progress{height:8px;background:#26364a;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#79b4ff,#a79aff);border-radius:99px}.habit-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #26364d}.habit-row:last-child{border:0}.check{width:23px;height:23px;border:1px solid #536984;border-radius:7px;background:#17263a;color:#0b1727;display:grid;place-items:center;flex:none}.check.done{background:var(--green);border-color:var(--green)}.habit-name{flex:1}.habit-name.done{text-decoration:line-through;color:var(--muted)}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#243750;color:#b9c9de}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:#aebdd0}.field input,.field textarea,.field select,.inline-input{width:100%;border:1px solid #344760;background:#0d1828;color:var(--text);padding:11px 12px;border-radius:10px;outline:none}.field textarea{min-height:92px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.empty{color:var(--muted);text-align:center;padding:24px 8px;font-size:13px}.list-item{padding:12px 0;border-bottom:1px solid #26364d;display:flex;gap:12px;align-items:center}.list-item:last-child{border:0}.list-item .grow{flex:1;min-width:0}.list-item strong{display:block;font-size:13px}.list-item small{color:var(--muted)}.goal-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:8px 0}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:11px}.hero-progress{background:linear-gradient(120deg,#1d3554,#302b52 65%,#3b2b4d);border:1px solid #435577;border-radius:22px;padding:22px;margin-bottom:18px;position:relative;overflow:hidden}.hero-progress:after{content:"✦";position:absolute;right:26px;top:8px;font-size:72px;color:#ffffff12}.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.xp-chip{background:#ffffff17;border:1px solid #ffffff25;border-radius:99px;padding:7px 12px;font-size:12px}.level-track{height:10px;background:#ffffff20;border-radius:99px;overflow:hidden;margin-top:12px}.level-track span{display:block;height:100%;background:linear-gradient(90deg,#ffd27a,#f3a8cf);border-radius:99px}.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.achievement{border:1px solid var(--line);border-radius:14px;padding:13px;background:#17263a}.achievement.locked{opacity:.52;filter:saturate(.35)}.achievement .medal{font-size:25px}.profile-avatar{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#83b7ff,#c3a6ff);color:#101827;font-size:27px;font-weight:900}.community-banner{background:linear-gradient(120deg,#1d3554,#27314c);border:1px solid #435577;border-radius:18px;padding:18px}.status-pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 10px;background:#463b28;color:#ffdc9b;font-size:11px}.prompt{padding:13px;border-radius:12px;background:#172840;margin:10px 0;color:#d9e6f5}.prompt b{display:block;font-size:12px;color:var(--accent);margin-bottom:5px}.score{font-size:26px;font-weight:750}.area-row{display:grid;grid-template-columns:130px 1fr 35px;align-items:center;gap:10px;margin:13px 0}.area-row input{width:100%;accent-color:var(--accent)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:#17263a;border:1px solid var(--line);border-radius:10px;min-height:75px;padding:8px;font-size:12px}.day.today{border-color:var(--accent);background:#1d3451}.day .num{font-weight:700}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin:4px 3px 0 0}.toast{position:fixed;bottom:22px;right:22px;background:#e6f3ff;color:#12243a;padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translateY(0)}.mobile-nav{display:none}.divider{height:1px;background:var(--line);margin:15px 0}.bar-chart{height:150px;display:flex;align-items:end;gap:10px;padding-top:12px}.bar{flex:1;background:linear-gradient(180deg,#9bbdff,#5d7fb8);border-radius:7px 7px 2px 2px;min-width:8px;position:relative}.bar small{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:10px}.hidden{display:none!important}.calendar-toolbar{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 18px}.calendar-toolbar h2{min-width:190px;text-align:center;text-transform:capitalize}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.calendar-weekdays{color:var(--muted);font-size:12px;text-align:center;margin-bottom:7px}.calendar-day{min-height:94px;padding:8px 7px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);text-align:left;overflow:hidden}.calendar-day.outside{opacity:.35}.calendar-day.selected{outline:2px solid var(--accent);background:#1b304a}.calendar-day.today{border-color:var(--accent)}.calendar-day-num{font-weight:750;font-size:13px}.calendar-dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:8px}.calendar-dot{font-size:10px;padding:2px 4px;border-radius:5px;background:#233b58;color:#cfe1ff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.calendar-dot.goal{background:#493b25;color:#ffe0a6}.calendar-dot.habit{background:#214438;color:#b9f1d7}.calendar-event{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.calendar-event:last-child{border:0}.calendar-event small{display:block;color:var(--muted);margin-top:3px}.calendar-event-actions{display:flex;gap:5px;flex-shrink:0}@media(max-width:650px){.calendar-grid{gap:3px}.calendar-day{min-height:68px;padding:5px 3px;border-radius:8px}.calendar-dot{font-size:9px;padding:1px 3px}.calendar-toolbar{gap:6px}.calendar-toolbar h2{min-width:130px;font-size:17px}}.insight-block{padding:12px 0;border-bottom:1px solid var(--line)}.insight-block:last-child{border:0}.insight-block strong{color:var(--text)}.insight-good{color:var(--green)}.insight-warn{color:var(--amber)}.report-list{padding-left:19px;margin:8px 0}.report-list li{margin:6px 0}.assistant-answer{white-space:pre-wrap;color:#d9e6f5}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:22px 16px 90px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0d1726;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.mobile-nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center}.mobile-nav button.active{color:var(--accent)}.mobile-nav span{font-size:18px}.grid.stats{grid-template-columns:repeat(2,1fr)}.grid.two,.grid.three{grid-template-columns:1fr}.topbar{align-items:flex-start}.top-actions .date{display:none}}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}.card{padding:16px}.area-row{grid-template-columns:95px 1fr 28px}.stat .value{font-size:25px}.calendar{gap:4px}.day{min-height:60px;padding:5px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">E</div><div><b>EVOLPER</b><small>PERSONAL GROWTH SYSTEM</small></div></div>
+ <div><div class="nav-label">ESPACIO PERSONAL</div><nav class="nav" id="sideNav">
+ <button class="active" data-page="home"><span class="ico">◫</span>Resumen</button>
+ <button data-page="habits"><span class="ico">✓</span>Hábitos</button>
+ <button data-page="journal"><span class="ico">✎</span>Diario</button>
+ <button data-page="goals"><span class="ico">◎</span>Objetivos</button>
+ <button data-page="review"><span class="ico">▤</span>Revisión mensual</button>
+ <button data-page="insights"><span class="ico">✧</span>Análisis e IA local</button>
+ <button data-page="calendar"><span class="ico">▦</span>Calendario</button>
+ <button data-page="history"><span class="ico">◷</span>Historial</button>
+ </nav></div>
+ <div><div class="nav-label">EVOLUCIÓN</div><nav class="nav">
+ <button data-page="achievements"><span class="ico">🏆</span>Logros y niveles</button>
+ <button data-page="profile"><span class="ico">◉</span>Mi perfil</button>
+ <button data-page="community"><span class="ico">✦</span>Comunidad</button>
+ </nav></div>
+ <div><div class="nav-label">SISTEMA</div><nav class="nav">
+ <button data-page="settings"><span class="ico">⚙</span>Configuración y datos</button>
+ </nav></div>
+ <div class="side-bottom">EVOLPER · Tu progreso, a tu ritmo.<br><span id="saveState">Guardado local activado</span></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="eyebrow">TU ESPACIO DE CRECIMIENTO</div><h1 id="pageTitle">Resumen</h1><div class="date" id="todayText"></div></div><div class="top-actions"><span class="date">● Datos guardados en este dispositivo</span><button class="iconbtn" title="Configuración" onclick="showPage('settings')">⚙</button></div></header>
+ <section class="page active" id="page-home">
+  <div class="hero-progress"><div class="hero-top"><div><div class="eyebrow">TU PROGRESO, A TU RITMO</div><h2 style="font-size:23px;margin:5px 0">Cada pequeño paso suma ✨</h2><div class="muted tiny" id="heroLevelText">Nivel 1 · Explorador</div></div><div class="xp-chip">⚡ <b id="heroXP">0 XP</b></div></div><div class="level-track"><span id="heroLevelBar" style="width:0%"></span></div><div class="muted tiny" id="heroLevelNext" style="margin-top:7px">0 / 100 XP para el siguiente nivel</div><div class="actions" style="margin-top:13px"><span class="xp-chip">🔥 <b id="heroStreak">0 días</b> de racha</span><button class="btn ghost tiny" onclick="showPage('achievements')">Ver mis logros →</button></div></div>
+  <div class="grid stats">
+   <div class="card stat"><div><div class="muted tiny">HÁBITOS DE HOY</div><div class="value" id="homeHabits">0/0</div><div class="muted tiny">Completados</div></div><div class="stat-icon">✓</div></div>
+   <div class="card stat"><div><div class="muted tiny">CONSTANCIA SEMANAL</div><div class="value" id="homeWeek">0%</div><div class="muted tiny">Últimos 7 días</div></div><div class="stat-icon">↗</div></div>
+   <div class="card stat"><div><div class="muted tiny">OBJETIVOS ACTIVOS</div><div class="value" id="homeGoals">0</div><div class="muted tiny">En marcha</div></div><div class="stat-icon">◎</div></div>
+   <div class="card stat"><div><div class="muted tiny">DÍAS CON DIARIO</div><div class="value" id="homeJournal">0</div><div class="muted tiny">Este mes</div></div><div class="stat-icon">✎</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="section-head" style="margin:0 0 8px"><h2>Hábitos de hoy</h2><button class="btn ghost" onclick="showPage('habits')">Ver todos →</button></div><div class="progress"><span id="homeProgress" style="width:0%"></span></div><div class="muted tiny" id="homeProgressText" style="margin:8px 0 4px">Empieza con un pequeño paso.</div><div id="homeHabitList"></div></div>
+   <div class="card"><h2>Enfoque del día</h2><div class="prompt"><b>INTENCIÓN</b><span id="homeIntention">¿Qué haría que hoy fuese un buen día?</span></div><div class="prompt"><b>RECORDATORIO</b><span id="homeReminder">La constancia se construye con acciones pequeñas y repetidas.</span></div><button class="btn primary" onclick="showPage('journal')">Escribir reflexión</button></div>
+  </div>
+  <div class="section-head"><h2>Objetivos en marcha</h2><button class="btn ghost" onclick="showPage('goals')">Gestionar →</button></div><div class="grid three" id="homeGoalList"></div>
+  <div class="section-head"><h2>Tu semana</h2><span class="muted tiny">Actividad diaria</span></div><div class="card"><div class="calendar" id="weekCalendar"></div></div>
+ </section>
+ <section class="page" id="page-habits">
+  <div class="grid two">
+   <div class="card"><h2>Tus hábitos</h2><div class="muted tiny">Crea tu propia lista: no hay un número fijo. Puedes añadir tantos hábitos como necesites y cada persona puede organizar los suyos.</div><div id="habitList"></div></div>
+   <div class="card"><h2>Crear un hábito</h2><div class="field"><label>Nombre del hábito</label><input id="habitName" maxlength="60" placeholder="Ej. Leer 15 minutos"></div><div class="field"><label>Categoría</label><select id="habitCategory"><option>Aprendizaje</option><option>Salud y bienestar</option><option>Organización</option><option>Deporte</option><option>Personal</option></select></div><button class="btn primary" onclick="addHabit()">+ Añadir hábito</button><div class="divider"></div><h3>Consejo</h3><p class="muted tiny">No existe un límite fijo de cuatro hábitos. Añade, quita y adapta tu lista cuando quieras. Los registros históricos se conservan al quitar un hábito.</p></div>
+  </div>
+ </section>
+ <section class="page" id="page-journal">
+  <div class="grid two">
+   <div class="card"><h2>☀ Reflexión de mañana</h2><p class="muted tiny">Define una intención flexible para el día.</p>
+    <div class="field"><label>¿Cómo quiero sentirme hoy?</label><textarea id="morningMood" placeholder="Quiero afrontar el día con..."></textarea></div>
+    <div class="field"><label>Mis tres prioridades</label><textarea id="morningPriorities" placeholder="1.&#10;2.&#10;3."></textarea></div>
+    <div class="field"><label>¿Qué puede ayudarme a tener un buen día?</label><textarea id="morningHelp" placeholder="Una acción concreta..."></textarea></div>
+    <button class="btn primary" onclick="saveJournal('morning')">Guardar reflexión de mañana</button>
+   </div>
+   <div class="card"><h2>☾ Reflexión de noche</h2><p class="muted tiny">Revisa el día con curiosidad, no con juicio.</p>
+    <div class="field"><label>¿Qué ha salido bien hoy?</label><textarea id="nightGood" placeholder="Pequeños o grandes avances..."></textarea></div>
+    <div class="field"><label>¿Qué he aprendido?</label><textarea id="nightLearn" placeholder="Algo que me llevo de hoy..."></textarea></div>
+    <div class="field"><label>¿Qué quiero ajustar mañana?</label><textarea id="nightAdjust" placeholder="Un cambio pequeño y posible..."></textarea></div>
+    <button class="btn primary" onclick="saveJournal('night')">Guardar reflexión de noche</button>
+   </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Una pregunta para pensar</h2><div class="prompt" id="dailyPrompt">¿Qué pequeño paso puedo dar hoy que mi yo del futuro agradecerá?</div><button class="btn ghost" onclick="newPrompt()">Otra pregunta ↻</button></div>
+ </section>
+ <section class="page" id="page-goals">
+  <div class="grid two">
+   <div class="card"><h2>Mis objetivos</h2><div id="goalList"></div></div>
+   <div class="card"><h2>Crear objetivo</h2><div class="field"><label>¿Qué quieres conseguir?</label><input id="goalName" maxlength="90" placeholder="Ej. Completar un curso de programación"></div><div class="form-row"><div class="field"><label>Categoría</label><select id="goalCategory"><option>Aprendizaje</option><option>Personal</option><option>Estudios</option><option>Deporte</option><option>Proyecto</option><option>Otro</option></select></div><div class="field"><label>Fecha objetivo</label><input id="goalDate" type="date"></div></div><div class="field"><label>¿Cómo medirás el progreso?</label><input id="goalMeasure" maxlength="70" placeholder="Ej. Lecciones completadas"></div><button class="btn primary" onclick="addGoal()">+ Crear objetivo</button></div>
+  </div>
+ </section>
+ <section class="page" id="page-review">
+  <div class="grid two">
+   <div class="card"><h2>Revisión del mes</h2><p class="muted tiny">Evalúa áreas de tu vida según tu propia percepción. No es una nota ni una competición.</p><div id="reviewSliders"></div><div class="field"><label>Mi mayor avance este mes</label><textarea id="reviewWin" placeholder="¿De qué te sientes satisfecho?"></textarea></div><div class="field"><label>Qué quiero mejorar el próximo mes</label><textarea id="reviewImprove" placeholder="Elige algo concreto y alcanzable..."></textarea></div><div class="field"><label>Qué quiero mantener</label><textarea id="reviewKeep" placeholder="Una práctica que te está funcionando..."></textarea></div><button class="btn primary" onclick="saveReview()">Guardar revisión mensual</button></div>
+   <div class="card"><h2>Historial de revisiones</h2><div id="reviewHistory"></div></div>
+  </div>
+ </section>
+ <section class="page" id="page-insights">
+  <div class="card" style="margin-bottom:16px">
+   <div class="section-head" style="margin:0 0 8px"><h2>✧ Centro de análisis</h2><span class="pill">100% local · Sin conexión</span></div>
+   <p class="muted tiny">EVOLPER analiza los registros que guardas en este dispositivo. Cuantos más días registres, más útiles serán las tendencias. No inventa datos ni interpreta tus resultados como una nota personal.</p>
+   <div class="actions"><button class="btn primary" onclick="generateWeeklyReport()">Generar informe semanal</button><button class="btn" onclick="generateMonthPlan()">Preparar plan del mes siguiente</button><button class="btn ghost" onclick="exportReport()">Exportar informe</button></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><h2>Informe semanal</h2><div id="weeklyReport" class="muted tiny">Pulsa «Generar informe semanal» para analizar tus últimos siete días.</div></div>
+   <div class="card"><h2>Patrones detectados</h2><div id="patternReport" class="muted tiny">Aquí aparecerán tendencias por hábito y día de la semana cuando haya suficientes registros.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Memoria de evolución</h2><p class="muted tiny">Compara tus registros por meses. Las conclusiones se basan únicamente en los datos que hayas guardado.</p><div id="longTermReport" class="muted tiny">Registra actividad durante varias semanas para ver tendencias a largo plazo.</div></div>
+  <div class="card" style="margin-top:16px"><h2>Plan sugerido para el próximo mes</h2><p class="muted tiny">La propuesta se basa en tus hábitos, objetivos, revisiones y actividad registrada. Puedes ajustar la carga semanal antes de guardar el plan.</p><div class="grid two"><div class="field"><label>Tiempo disponible por semana (minutos)</label><input id="weeklyAvailable" type="number" min="15" max="1200" step="15" value="180"></div><div class="field"><label>Días que prefieres organizar</label><select id="planningDays"><option value="3">3 días</option><option value="4" selected>4 días</option><option value="5">5 días</option><option value="6">6 días</option><option value="7">7 días</option></select></div></div><div id="monthPlan" class="muted tiny">Genera un plan para recibir una propuesta realista.</div></div>
+  <div class="card" style="margin-top:16px">
+   <div class="section-head" style="margin:0 0 8px"><h2>Mini IA de EVOLPER</h2><span class="pill">Asistente básico sin internet</span></div>
+   <p class="muted tiny">El asistente combina tus registros, tendencias, objetivos y reflexiones con reglas de análisis local. No envía tus datos a internet y no es un modelo de lenguaje generativo.</p>
+   <div class="field"><label>¿En qué quieres ayuda?</label><textarea id="assistantQuestion" placeholder="Ej. ¿Qué hábito me está costando más mantener?"></textarea></div>
+   <button class="btn primary" onclick="askLocalAssistant()">Consultar a EVOLPER</button>
+   <div id="assistantAnswer" class="prompt" style="margin-top:14px">Escribe una pregunta y analizaré los datos disponibles en tu dispositivo.</div>
+  </div>
+ </section>
+ <section class="page" id="page-calendar">
+  <div class="card">
+   <div class="section-head"><div><h2>Calendario personal</h2><p class="muted tiny">Organiza tareas, sesiones y fechas importantes. Todo se guarda en este dispositivo.</p></div><button class="btn primary" onclick="addCalendarEvent()">＋ Añadir actividad</button></div>
+   <div class="calendar-toolbar"><button class="btn" onclick="changeCalendarMonth(-1)">←</button><h2 id="calendarMonthTitle"></h2><button class="btn" onclick="changeCalendarMonth(1)">→</button><button class="btn ghost" onclick="goCalendarToday()">Hoy</button></div>
+   <div class="calendar-grid calendar-weekdays"><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div></div>
+   <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+   <div class="section-head"><div><h2 id="selectedCalendarDate">Actividades del día</h2><p class="muted tiny">Selecciona un día para consultar o añadir actividades.</p></div><button class="btn" onclick="addCalendarEvent(selectedCalendarDateKey)">＋ Añadir aquí</button></div>
+   <div id="calendarDayContent" class="muted tiny"></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Vista de compromisos</h2><p class="muted tiny">Los objetivos con fecha límite también aparecen en el calendario. Los hábitos se muestran como seguimiento diario, no como citas obligatorias.</p><div id="calendarLegend" class="tiny muted">● Actividad personal　◆ Fecha límite de objetivo　✓ Hábito completado</div></div>
+ </section>
+ <section class="page" id="page-history">
+  <div class="grid two"><div class="card"><h2>Diario anterior</h2><div id="journalHistory"></div></div><div class="card"><h2>Actividad reciente</h2><div id="activityHistory"></div></div></div>
+ </section>
+ <section class="page" id="page-achievements">
+  <div class="grid two"><div class="card"><div class="eyebrow">TU CAMINO</div><h2>Racha y experiencia 🔥</h2><div class="stat"><div><div class="value" id="streakValue">0 días</div><div class="muted tiny">Racha actual · completar al menos un hábito al día</div></div><div class="stat-icon">🔥</div></div><div class="divider"></div><div class="value" id="totalXP">0 XP</div><div class="muted tiny">Experiencia acumulada por hábitos completados</div><div class="progress" style="margin-top:12px"><span id="achievementXPBar" style="width:0%"></span></div><div class="muted tiny" id="achievementLevelText" style="margin-top:7px">Nivel 1</div></div>
+   <div class="card"><h2>Tu siguiente hito 🎯</h2><div id="nextAchievement" class="prompt">Completa tu primer hábito para comenzar.</div><p class="muted tiny">Los puntos son una forma lúdica de visualizar constancia, no una medida de tu valor ni una competición.</p></div></div>
+  <div class="section-head"><h2>Tu colección de logros</h2><span class="muted tiny" id="achievementCount">0 desbloqueados</span></div><div id="achievementGrid" class="badge-grid"></div>
+ </section>
+ <section class="page" id="page-profile">
+  <div class="card"><div class="row" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div class="profile-avatar" id="profileAvatar">E</div><div style="flex:1"><div class="eyebrow">TU IDENTIDAD EVOLPER</div><h2 id="profileDisplayName" style="margin:4px 0">Mi perfil</h2><div class="muted tiny" id="profileLevel">Nivel 1 · Explorador</div></div><span class="pill">🔒 Perfil privado</span></div><div class="divider"></div><div class="grid three"><div><div class="muted tiny">EXPERIENCIA</div><strong id="profileXP">0 XP</strong></div><div><div class="muted tiny">RACHA ACTUAL</div><strong id="profileStreak">0 días</strong></div><div><div class="muted tiny">LOGROS</div><strong id="profileBadges">0</strong></div></div></div>
+  <div class="grid two" style="margin-top:16px"><div class="card"><h2>Personaliza tu perfil</h2><div class="field"><label>Alias público (no uses tu nombre completo)</label><input id="profileAlias" maxlength="24" placeholder="Ej. Nova"></div><div class="field"><label>Avatar: elige una letra o símbolo</label><input id="profileSymbol" maxlength="2" placeholder="E"></div><div class="field"><label>Pequeña descripción (opcional)</label><textarea id="profileBio" maxlength="120" placeholder="Me gusta aprender cosas nuevas..."></textarea></div><label class="tiny"><input type="checkbox" id="profileVisible"> Quiero que mi perfil pueda aparecer en la comunidad cuando mi cuenta sea aprobada.</label><div class="actions"><button class="btn primary" onclick="saveProfile()">Guardar perfil</button></div></div>
+   <div class="card"><h2>Privacidad primero 🛡️</h2><p class="muted tiny">Tu diario, reflexiones, objetivos privados y hábitos no se comparten. En una futura comunidad solo se mostrará el alias, avatar y los datos que decidas publicar.</p><p class="muted tiny">No incluyas apellidos, dirección, centro educativo, teléfono, ubicación ni información sensible en tu perfil.</p></div></div>
+ </section>
+ <section class="page" id="page-community">
+  <div class="community-banner"><div class="eyebrow">EVOLPER COMMUNITY</div><h2 style="margin:5px 0 7px">Crecer también puede ser en equipo ✨</h2><p class="muted tiny">Una comunidad con acceso aprobado, normas claras y moderación. La lista de miembros y el chat se activarán cuando exista un servicio online seguro.</p><span class="status-pill">● Registro sujeto a aprobación</span> <button class="btn ghost tiny" onclick="showPage('profile')">Configurar mi perfil →</button></div>
+  <div class="grid two" style="margin-top:16px"><div class="card"><h2>Solicitar acceso</h2><p class="muted tiny">Prepara una solicitud. En esta versión queda guardada solo en este dispositivo; todavía no se envía a ningún administrador.</p><div class="field"><label>¿Qué te gustaría aportar a la comunidad?</label><textarea id="communityReason" maxlength="240" placeholder="Me gustaría compartir ideas y participar en retos..."></textarea></div><label class="tiny"><input type="checkbox" id="communityRules"> He leído y acepto las normas de respeto, privacidad y convivencia.</label><div class="actions"><button class="btn primary" onclick="requestCommunityAccess()">Preparar solicitud</button></div><div id="communityRequestStatus" class="prompt">Todavía no has preparado una solicitud.</div></div>
+   <div class="card"><h2>Espacios de comunidad</h2><div class="list-item"><div class="grow"><strong>🌱 Retos colectivos</strong><small>Desafíos saludables y voluntarios.</small></div><span class="pill">Próximamente</span></div><div class="list-item"><div class="grow"><strong>💬 Conversaciones</strong><small>Chat con normas, filtros y moderación.</small></div><span class="pill">Desactivado</span></div><div class="list-item"><div class="grow"><strong>👥 Miembros</strong><small>Solo perfiles aprobados y visibles.</small></div><span class="pill">Próximamente</span></div><p class="muted tiny">No hay usuarios reales ni mensajes conectados todavía. No compartas información personal para intentar contactar con otros miembros.</p></div></div>
+  <div class="card" style="margin-top:16px"><h2>Normas básicas</h2><ul class="report-list"><li>Respeto y cero acoso.</li><li>No compartir datos personales propios ni ajenos.</li><li>Bloqueo y denuncia disponibles cuando se active la comunidad.</li><li>Moderación antes de habilitar conversaciones entre miembros.</li><li>Sin mensajes privados de desconocidos en la primera versión online.</li></ul></div>
+ </section>
+ <section class="page" id="page-settings">
+  <div class="grid two">
+   <div class="card"><h2>Preferencias</h2><div class="field"><label>Tu nombre o cómo quieres que te llamemos</label><input id="userName" maxlength="35" placeholder="Mi espacio"></div><div class="field"><label>Frase de referencia</label><input id="mantra" maxlength="100" placeholder="Progreso antes que perfección"></div><button class="btn primary" onclick="saveSettings()">Guardar preferencias</button><div class="divider"></div><h3>Datos y privacidad</h3><p class="muted tiny">Tus registros se guardan en el almacenamiento local de este navegador. Los análisis y la mini IA funcionan en este dispositivo. No se envían datos a servidores. Descarga una copia de seguridad periódicamente; borrar los datos del navegador puede eliminar tus registros.</p><div class="actions"><button class="btn" onclick="exportData()">Exportar copia (.json)</button><label class="btn" for="importFile">Importar copia</label><input class="hidden" id="importFile" type="file" accept=".json,application/json" onchange="importData(event)"></div><div class="divider"></div><h3>Transferencia entre dispositivos</h3><p class="muted tiny">Para pasar tus datos del móvil al ordenador: exporta una copia en el primer dispositivo, envíate el archivo de forma privada y después impórtalo en el segundo. EVOLPER combinará los registros sin borrar los que ya existan en el dispositivo receptor.</p><div class="prompt" id="syncStatus">Transferencia manual segura · No hay sincronización automática ni cuenta compartida en esta versión.</div><div class="actions"><button class="btn primary" onclick="exportData()">Preparar archivo para otro dispositivo</button><label class="btn" for="importFile">Combinar archivo recibido</label></div></div>
+   <div class="card"><h2>Gestión de datos</h2><p class="muted tiny">Antes de borrar datos, exporta una copia si quieres conservarlos.</p><button class="btn danger" onclick="resetData()">Restablecer aplicación</button><div class="divider"></div><h3>Sobre EVOLPER</h3><p class="muted tiny">Una herramienta de reflexión, organización y seguimiento personal. Las métricas son orientativas: no miden tu valor ni determinan tu progreso como persona.</p><span class="pill">Versión 7.0 · Mejoras de estabilidad y experiencia</span></div>
+  </div>
+ </section>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+ <button class="active" data-page="home"><span>◫</span>Inicio</button><button data-page="habits"><span>✓</span>Hábitos</button><button data-page="achievements"><span>🏆</span>Logros</button><button data-page="community"><span>✦</span>Comunidad</button><button data-page="settings"><span>⚙</span>Más</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='evolper_personal_v2';
+const EVOLPER_VERSION='7.0';
+const defaultData=()=>({habits:[],checks:{},journals:{},goals:[],reviews:{},calendarEvents:[],settings:{name:'',mantra:'Progreso antes que perfección'},profile:{alias:'',symbol:'E',bio:'',visible:false},community:{request:null},activity:[],monthPlans:{}});
+function id(){return Math.random().toString(36).slice(2,10)}
+function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dateLabel(s){return new Date(s+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {...defaultData(),...x,settings:{...defaultData().settings,...(x.settings||{})},profile:{...defaultData().profile,...(x.profile||{})},community:{...defaultData().community,...(x.community||{})}}}catch(e){return defaultData()}}
+let data=load();
+function persist(){
+ try{
+  const serialized=JSON.stringify(data);
+  localStorage.setItem(KEY,serialized);
+  const state=document.getElementById('saveState');
+  if(state)state.textContent='Guardado en este dispositivo · '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  renderHome();renderGamification();return true;
+ }catch(error){
+  const state=document.getElementById('saveState');
+  if(state)state.textContent='No se pudo guardar · exporta una copia de seguridad';
+  toast('No se pudieron guardar los cambios. Exporta una copia de seguridad y revisa el espacio disponible.');
+  console.error('EVOLPER storage error:',error);return false;
+ }
+}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function log(t){data.activity.unshift({id:id(),date:today(),text:t});data.activity=data.activity.slice(0,80)}
+const titles={home:'Resumen',habits:'Hábitos',journal:'Diario',goals:'Objetivos',review:'Revisión mensual',insights:'Análisis e IA local',calendar:'Calendario',history:'Historial',settings:'Configuración',achievements:'Logros y niveles',profile:'Mi perfil',community:'Comunidad'};
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('pageTitle').textContent=titles[p];if(p==='history')renderHistory();if(p==='review')renderReviews();if(p==='goals')renderGoals();if(p==='habits')renderHabits();if(p==='journal')loadJournal();if(p==='settings')loadSettings();if(p==='insights')renderInsights();if(p==='calendar')renderCalendar();if(p==='achievements')renderAchievements();if(p==='profile')renderProfile();if(p==='community')renderCommunity();window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('todayText').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function isDone(h,d=today()){return !!(data.checks[d]&&data.checks[d][h])}
+function gamificationStats(){const dates=Object.keys(data.checks||{}).filter(k=>Object.values(data.checks[k]||{}).some(Boolean)).sort();let streak=0,cur=new Date();const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(!dates.includes(key(cur))){cur.setDate(cur.getDate()-1)}while(dates.includes(key(cur))){streak++;cur.setDate(cur.getDate()-1)}const xp=Object.values(data.checks||{}).reduce((sum,day)=>sum+Object.values(day||{}).filter(Boolean).length*10,0);const level=Math.floor(xp/100)+1,within=xp%100;return {streak,xp,level,within,dates:dates.length,done:Object.values(data.checks||{}).reduce((sum,day)=>sum+Object.values(day||{}).filter(Boolean).length,0)}}
+const achievementDefs=[{id:'first',icon:'🌱',name:'Primer paso',desc:'Completa tu primer hábito.',test:s=>s.done>=1},{id:'ten',icon:'✨',name:'En movimiento',desc:'Completa 10 hábitos.',test:s=>s.done>=10},{id:'fifty',icon:'🚀',name:'Constancia',desc:'Completa 50 hábitos.',test:s=>s.done>=50},{id:'streak3',icon:'🔥',name:'Tres días',desc:'Mantén una racha de 3 días.',test:s=>s.streak>=3},{id:'streak7',icon:'🏅',name:'Una semana',desc:'Mantén una racha de 7 días.',test:s=>s.streak>=7},{id:'journal',icon:'📝',name:'Voz propia',desc:'Guarda tu primera reflexión.',test:s=>Object.keys(data.journals||{}).length>=1},{id:'goal',icon:'🎯',name:'A por ello',desc:'Crea tu primer objetivo.',test:s=>(data.goals||[]).length>=1},{id:'level5',icon:'🌟',name:'Nivel 5',desc:'Alcanza el nivel 5.',test:s=>s.level>=5}];
+function renderGamification(){const s=gamificationStats(),name=['','Explorador','Constante','Creador','Impulsor','Imparable'][Math.min(s.level,5)]||'Leyenda';const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('heroXP',s.xp+' XP');set('heroStreak',s.streak+' días');set('heroLevelText','Nivel '+s.level+' · '+name);const bar=document.getElementById('heroLevelBar');if(bar)bar.style.width=s.within+'%';set('heroLevelNext',s.within+' / 100 XP para el siguiente nivel');}
+function renderAchievements(){const s=gamificationStats(),name=['','Explorador','Constante','Creador','Impulsor','Imparable'][Math.min(s.level,5)]||'Leyenda';document.getElementById('streakValue').textContent=s.streak+' días';document.getElementById('totalXP').textContent=s.xp+' XP';document.getElementById('achievementXPBar').style.width=s.within+'%';document.getElementById('achievementLevelText').textContent='Nivel '+s.level+' · '+name+' · '+s.within+'/100 XP';const unlocked=achievementDefs.filter(a=>a.test(s));document.getElementById('achievementCount').textContent=unlocked.length+' de '+achievementDefs.length+' desbloqueados';document.getElementById('achievementGrid').innerHTML=achievementDefs.map(a=>`<div class="achievement ${a.test(s)?'':'locked'}"><div class="medal">${a.icon}</div><strong>${a.name}</strong><div class="muted tiny">${a.desc}</div><div class="tiny" style="margin-top:7px;color:${a.test(s)?'var(--green)':'var(--muted)'}">${a.test(s)?'✓ Desbloqueado':'🔒 Bloqueado'}</div></div>`).join('');const next=achievementDefs.find(a=>!a.test(s));document.getElementById('nextAchievement').textContent=next?next.icon+' '+next.name+' — '+next.desc:'¡Has desbloqueado todos los logros disponibles!';renderGamification();}
+function renderProfile(){const p=data.profile||{};document.getElementById('profileAlias').value=p.alias||'';document.getElementById('profileSymbol').value=p.symbol||'E';document.getElementById('profileBio').value=p.bio||'';document.getElementById('profileVisible').checked=!!p.visible;const s=gamificationStats();document.getElementById('profileAvatar').textContent=p.symbol||'E';document.getElementById('profileDisplayName').textContent=p.alias||'Mi perfil';document.getElementById('profileLevel').textContent='Nivel '+s.level+' · '+(p.visible?'Visibilidad solicitada':'Perfil privado');document.getElementById('profileXP').textContent=s.xp+' XP';document.getElementById('profileStreak').textContent=s.streak+' días';document.getElementById('profileBadges').textContent=achievementDefs.filter(a=>a.test(s)).length;}
+function saveProfile(){data.profile={alias:document.getElementById('profileAlias').value.trim(),symbol:document.getElementById('profileSymbol').value.trim().slice(0,2)||'E',bio:document.getElementById('profileBio').value.trim(),visible:document.getElementById('profileVisible').checked};persist();renderProfile();toast('Perfil guardado en este dispositivo');}
+function renderCommunity(){const r=data.community?.request;document.getElementById('communityRequestStatus').textContent=r?'Solicitud preparada el '+r.date+'. Estado: pendiente de envío. Esta versión no contacta con ningún servidor.':'Todavía no has preparado una solicitud.';}
+function requestCommunityAccess(){if(!document.getElementById('communityRules').checked)return toast('Acepta las normas para continuar.');const reason=document.getElementById('communityReason').value.trim();if(reason.length<10)return toast('Escribe una breve presentación (al menos 10 caracteres).');data.community??={};data.community.request={reason,date:today(),status:'draft-local'};persist();renderCommunity();toast('Borrador guardado solo en este dispositivo');}
+
+function toggleHabit(h){data.checks[today()]??={};data.checks[today()][h]=!data.checks[today()][h];log((data.checks[today()][h]?'Completado: ':'Desmarcado: ')+(data.habits.find(x=>x.id===h)?.name||'hábito'));persist();renderHabits()}
+function renderHabits(){let active=data.habits.filter(h=>h.active);document.getElementById('habitList').innerHTML=active.length?active.map(h=>`<div class="habit-row"><button class="check ${isDone(h.id)?'done':''}" onclick="toggleHabit('${h.id}')">${isDone(h.id)?'✓':''}</button><div class="habit-name ${isDone(h.id)?'done':''}">${esc(h.name)}<div class="muted tiny">${esc(h.category)}</div></div><button class="btn ghost tiny" onclick="removeHabit('${h.id}')">Quitar</button></div>`).join():'<div class="empty">No tienes hábitos activos. Añade uno para empezar.</div>'}
+function addHabit(){let n=document.getElementById('habitName').value.trim();if(!n)return toast('Escribe un nombre para el hábito.');data.habits.push({id:id(),name:n,category:document.getElementById('habitCategory').value,active:true});document.getElementById('habitName').value='';log('Nuevo hábito: '+n);persist();renderHabits();toast('Hábito añadido')}
+function removeHabit(i){if(!confirm('¿Quitar este hábito de tu lista? El historial guardado se conserva.'))return;let h=data.habits.find(x=>x.id===i);if(h)h.active=false;persist();renderHabits()}
+function renderHome(){let active=data.habits.filter(h=>h.active),done=active.filter(h=>isDone(h.id)).length,pct=active.length?Math.round(done/active.length*100):0;document.getElementById('homeHabits').textContent=done+'/'+active.length;document.getElementById('homeProgress').style.width=pct+'%';document.getElementById('homeProgressText').textContent=pct+'% completado · '+(pct===100?'Has completado tus hábitos de hoy.': 'Cada paso cuenta.');document.getElementById('homeHabitList').innerHTML=active.slice(0,5).map(h=>`<div class="habit-row"><button class="check ${isDone(h.id)?'done':''}" onclick="toggleHabit('${h.id}')">${isDone(h.id)?'✓':''}</button><span class="habit-name">${esc(h.name)}</span></div>`).join('')||'<div class="empty">Añade hábitos desde el apartado Hábitos.</div>';
+let total=0,all=0;for(let i=0;i<7;i++){let d=new Date();d.setDate(d.getDate()-i);let k=dateKeyFromDate(d);let n=active.length;all+=n;total+=active.filter(h=>isDone(h.id,k)).length}document.getElementById('homeWeek').textContent=all?Math.round(total/all*100)+'%':'—';let goals=data.goals.filter(g=>g.status!=='done');document.getElementById('homeGoals').textContent=goals.length;let month=today().slice(0,7);document.getElementById('homeJournal').textContent=Object.keys(data.journals).filter(k=>k.startsWith(month)).length;document.getElementById('homeGoalList').innerHTML=goals.slice(0,3).map(g=>`<div class="card"><div class="muted tiny">${esc(g.category)}</div><strong>${esc(g.name)}</strong><div class="goal-meta"><span>${g.progress||0}%</span><span>${g.date?dateLabel(g.date):'Sin fecha'}</span></div><div class="progress"><span style="width:${g.progress||0}%"></span></div></div>`).join('')||'<div class="card muted tiny">Todavía no hay objetivos activos.</div>';
+let j=data.journals[today()]||{};document.getElementById('homeIntention').textContent=j.morningMood||'¿Qué haría que hoy fuese un buen día?';document.getElementById('homeReminder').textContent=data.settings.mantra||'La constancia se construye con acciones pequeñas y repetidas.';
+let cal='';for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=dateKeyFromDate(d),n=active.filter(h=>isDone(h.id,k)).length;cal+=`<div class="day ${k===today()?'today':''}"><div class="num">${d.toLocaleDateString('es-ES',{weekday:'short'})} ${d.getDate()}</div><div class="muted tiny">${n}/${active.length} hábitos</div>${n?'<span class="dot"></span>'.repeat(Math.min(n,4)):''}</div>`}document.getElementById('weekCalendar').innerHTML=cal}
+function saveJournal(type){let fields=type==='morning'?['morningMood','morningPriorities','morningHelp']:['nightGood','nightLearn','nightAdjust'];let vals=fields.map(x=>document.getElementById(x).value.trim());if(!vals.some(Boolean))return toast('Escribe al menos una respuesta.');data.journals[today()]??={};fields.forEach((f,i)=>data.journals[today()][f]=vals[i]);log(type==='morning'?'Reflexión de mañana guardada':'Reflexión de noche guardada');persist();toast('Reflexión guardada')}
+function loadJournal(){let j=data.journals[today()]||{};['morningMood','morningPriorities','morningHelp','nightGood','nightLearn','nightAdjust'].forEach(f=>document.getElementById(f).value=j[f]||'')}
+const prompts=['¿Qué pequeño paso puedo dar hoy que mi yo del futuro agradecerá?','¿Qué merece hoy mi atención de verdad?','¿Qué puedo hacer más sencillo?','¿Qué he aprendido recientemente sobre mí?','¿Qué conversación o tarea estoy posponiendo?','¿Qué significa para mí tener un buen día?','¿Qué puedo agradecer de esta semana?'];function newPrompt(){document.getElementById('dailyPrompt').textContent=prompts[Math.floor(Math.random()*prompts.length)]}
+function addGoal(){let n=document.getElementById('goalName').value.trim();if(!n)return toast('Escribe el objetivo.');data.goals.push({id:id(),name:n,category:document.getElementById('goalCategory').value,date:document.getElementById('goalDate').value,measure:document.getElementById('goalMeasure').value.trim(),progress:0,status:'active',created:today()});['goalName','goalDate','goalMeasure'].forEach(x=>document.getElementById(x).value='');log('Nuevo objetivo: '+n);persist();renderGoals();toast('Objetivo creado')}
+function renderGoals(){document.getElementById('goalList').innerHTML=data.goals.length?data.goals.map(g=>`<div class="list-item" style="align-items:flex-start"><div class="grow"><strong>${esc(g.name)}</strong><small>${esc(g.category)} · ${g.date?dateLabel(g.date):'Sin fecha'} · ${esc(g.measure||'')}</small><div class="goal-meta"><span>Progreso</span><span>${g.progress||0}%</span></div><input aria-label="Progreso del objetivo" type="range" min="0" max="100" step="5" value="${g.progress||0}" style="width:100%;accent-color:var(--accent)" onchange="updateGoal('${g.id}',this.value)"></div><button class="btn ghost tiny" onclick="deleteGoal('${g.id}')">×</button></div>`).join(''):'<div class="empty">Crea tu primer objetivo.</div>'}
+function updateGoal(i,v){let g=data.goals.find(x=>x.id===i);if(g){g.progress=+v;g.status=+v===100?'done':'active';log('Progreso actualizado: '+g.name+' ('+v+'%)');persist();renderGoals()}}
+function deleteGoal(i){if(!confirm('¿Eliminar este objetivo?'))return;data.goals=data.goals.filter(g=>g.id!==i);persist();renderGoals()}
+const areas=['Aprendizaje','Bienestar','Relaciones','Organización','Creatividad','Confianza'];
+function renderReviews(){document.getElementById('reviewSliders').innerHTML=areas.map(a=>`<div class="area-row"><label>${a}</label><input type="range" min="1" max="5" value="${(data.reviewDraft||{})[a]||3}" oninput="document.getElementById('v-${a}').textContent=this.value;data.reviewDraft??={};data.reviewDraft['${a}']=+this.value"><b id="v-${a}">${(data.reviewDraft||{})[a]||3}/5</b></div>`).join('');document.getElementById('reviewWin').value=(data.reviewDraft||{}).win||'';document.getElementById('reviewImprove').value=(data.reviewDraft||{}).improve||'';document.getElementById('reviewKeep').value=(data.reviewDraft||{}).keep||'';document.getElementById('reviewHistory').innerHTML=Object.keys(data.reviews).sort().reverse().map(k=>`<div class="list-item"><div class="grow"><strong>${k}</strong><small>${esc(data.reviews[k].win||'Revisión mensual guardada')}</small></div><span class="tag">${Math.round(areas.reduce((s,a)=>s+(data.reviews[k].scores[a]||3),0)/areas.length*20)}%</span></div>`).join('')||'<div class="empty">Aquí aparecerán tus revisiones mensuales.</div>'}
+function saveReview(){let scores={};areas.forEach(a=>scores[a]=(data.reviewDraft||{})[a]||3);data.reviews[today().slice(0,7)]={scores,win:document.getElementById('reviewWin').value.trim(),improve:document.getElementById('reviewImprove').value.trim(),keep:document.getElementById('reviewKeep').value.trim(),date:today()};data.reviewDraft={...scores,win:data.reviews[today().slice(0,7)].win,improve:data.reviews[today().slice(0,7)].improve,keep:data.reviews[today().slice(0,7)].keep};log('Revisión mensual guardada');persist();renderReviews();toast('Revisión guardada')}
+function renderHistory(){let entries=Object.keys(data.journals).sort().reverse();document.getElementById('journalHistory').innerHTML=entries.length?entries.map(k=>{let j=data.journals[k];return `<div class="list-item"><div class="grow"><strong>${dateLabel(k)}</strong><small>${esc(j.morningMood||j.nightGood||'Reflexión guardada')}</small></div><button class="btn ghost tiny" onclick="viewJournal('${k}')">Ver</button></div>`}).join(''):'<div class="empty">Todavía no hay reflexiones anteriores.</div>';document.getElementById('activityHistory').innerHTML=data.activity.length?data.activity.slice(0,25).map(a=>`<div class="list-item"><div class="grow"><strong>${esc(a.text)}</strong><small>${dateLabel(a.date)}</small></div></div>`).join(''):'<div class="empty">Tu actividad aparecerá aquí.</div>'}
+function viewJournal(k){let j=data.journals[k];let lines=[['Mañana',j.morningMood],['Prioridades',j.morningPriorities],['Qué me ayuda',j.morningHelp],['Qué salió bien',j.nightGood],['Qué aprendí',j.nightLearn],['Ajuste',j.nightAdjust]].filter(x=>x[1]).map(x=>x[0]+':\n'+x[1]).join('\n\n');alert(dateLabel(k)+'\n\n'+lines)}
+function loadSettings(){document.getElementById('userName').value=data.settings.name||'';document.getElementById('mantra').value=data.settings.mantra||''}
+function saveSettings(){data.settings.name=document.getElementById('userName').value.trim();data.settings.mantra=document.getElementById('mantra').value.trim();persist();toast('Preferencias guardadas')}
+function exportData(){try{const payload={...data,_evolperTransfer:{version:7,appVersion:EVOLPER_VERSION,exportedAt:new Date().toISOString(),deviceLabel:'EVOLPER'}};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='evolper-copia-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);const st=document.getElementById('syncStatus');if(st)st.textContent='Copia preparada. Guárdala en un lugar privado y seguro.';toast('Copia de seguridad exportada')}catch(error){console.error('EVOLPER export error:',error);toast('No se pudo preparar la copia. Comprueba el espacio disponible.')}}
+function mergeRecordsById(localArr=[],incomingArr=[]){const map=new Map((localArr||[]).map(x=>[x.id,x]));(incomingArr||[]).forEach(x=>{if(!x.id)return;map.set(x.id,{...(map.get(x.id)||{}),...x})});return [...map.values()]}
+function mergeImportedData(x){
+ const base=defaultData(),local=data;
+ data={...base,...local,...x};
+ data.habits=mergeRecordsById(local.habits||base.habits,x.habits||[]);
+ data.calendarEvents=mergeRecordsById(local.calendarEvents||[],x.calendarEvents||[]);
+ data.goals=mergeRecordsById(local.goals||[],x.goals||[]);
+ data.checks={...(local.checks||{})};Object.entries(x.checks||{}).forEach(([day,records])=>{data.checks[day]={...(data.checks[day]||{}),...(records||{})}});
+ data.journals={...(local.journals||{})};Object.entries(x.journals||{}).forEach(([day,record])=>{data.journals[day]={...(data.journals[day]||{}),...(record||{})}});
+ data.reviews={...(local.reviews||{}),...(x.reviews||{})};
+ data.monthPlans={...(local.monthPlans||{}),...(x.monthPlans||{})};
+ data.activity=[...(local.activity||[]),...(x.activity||[])].filter((v,i,a)=>a.findIndex(z=>z.id===v.id)===i).slice(-100);
+ data.settings={...(local.settings||{}),...(x.settings||{})};
+}
+function isRecord(value){return !!value&&typeof value==='object'&&!Array.isArray(value)}
+function validateImport(x){if(!isRecord(x)||!Array.isArray(x.habits)||!isRecord(x.checks)||!isRecord(x.journals))return false;const objectFields=['reviews','settings','profile','community','monthPlans'];for(const key of objectFields){if(x[key]!==undefined&&!isRecord(x[key]))return false}for(const key of ['goals','calendarEvents','activity']){if(x[key]!==undefined&&!Array.isArray(x[key]))return false}if(x.habits.some(h=>!isRecord(h)||typeof h.id!=='string'||typeof h.name!=='string'))return false;if((x.goals||[]).some(g=>!isRecord(g)||typeof g.id!=='string'))return false;if((x.calendarEvents||[]).some(v=>!isRecord(v)||typeof v.id!=='string'))return false;return true}
+function importData(e){const f=e.target.files?.[0];if(!f)return;if(f.size>5*1024*1024){toast('La copia supera el límite de 5 MB.');e.target.value='';return}const r=new FileReader();r.onerror=()=>{toast('No se pudo leer el archivo.');e.target.value=''};r.onload=()=>{const snapshot=JSON.stringify(data);try{const x=JSON.parse(r.result);if(!validateImport(x))throw new Error('invalid backup');mergeImportedData(x);if(!persist()){data=JSON.parse(snapshot);renderAll();throw new Error('storage failure')}renderAll();const st=document.getElementById('syncStatus');if(st)st.textContent='Datos combinados. La copia anterior se ha mantenido en el archivo original; comprueba el resultado.';toast('Datos combinados correctamente')}catch(err){console.error('EVOLPER import error:',err);toast('No se pudo importar: el archivo no es válido o no se pudieron guardar los cambios.')}finally{e.target.value=''}};r.readAsText(f)}
+
+let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1),selectedCalendarDateKey=today();
+function dateKeyFromDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function isValidDateKey(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return false;const d=new Date(value+'T12:00:00');return !Number.isNaN(d.getTime())&&dateKeyFromDate(d)===value}
+function changeCalendarMonth(delta){calendarCursor.setMonth(calendarCursor.getMonth()+delta);renderCalendar()}
+function goCalendarToday(){calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);selectedCalendarDateKey=today();renderCalendar()}
+function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();
+ document.getElementById('calendarMonthTitle').textContent=calendarCursor.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+ const first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
+ const cells=[];
+ for(let i=0;i<42;i++){
+  let dayNum,dt,inside=true;
+  if(i<start){dayNum=prevDays-start+i+1;dt=new Date(y,m-1,dayNum);inside=false}
+  else if(i>=start+days){dayNum=i-(start+days)+1;dt=new Date(y,m+1,dayNum);inside=false}
+  else{dayNum=i-start+1;dt=new Date(y,m,dayNum)}
+  const key=dateKeyFromDate(dt),events=(data.calendarEvents||[]).filter(e=>e.date===key),goals=data.goals.filter(g=>g.date===key&&g.status!=='done');
+  const habitDone=data.habits.filter(h=>h.active&&isDone(h.id,key)).length;
+  const dots=[...events.slice(0,2).map(e=>`<span class="calendar-dot" title="${esc(e.title)}">${esc(e.title)}</span>`),...goals.slice(0,1).map(g=>`<span class="calendar-dot goal" title="Objetivo: ${esc(g.name)}">◆ ${esc(g.name)}</span>`)];
+  if(habitDone)dots.push(`<span class="calendar-dot habit">✓ ${habitDone} hábito(s)</span>`);
+  const cls=['calendar-day',inside?'':'outside',key===today()?'today':'',key===selectedCalendarDateKey?'selected':''].filter(Boolean).join(' ');
+  cells.push(`<button class="${cls}" onclick="selectCalendarDate('${key}')"><span class="calendar-day-num">${dayNum}</span><div class="calendar-dots">${dots.join('')}</div></button>`);
+ }
+ document.getElementById('calendarGrid').innerHTML=cells.join('');
+ renderCalendarDay();
+}
+function selectCalendarDate(key){selectedCalendarDateKey=key;const d=new Date(key+'T12:00:00');calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);renderCalendar()}
+function renderCalendarDay(){
+ const key=selectedCalendarDateKey,d=new Date(key+'T12:00:00');
+ document.getElementById('selectedCalendarDate').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const events=(data.calendarEvents||[]).filter(e=>e.date===key),goals=data.goals.filter(g=>g.date===key&&g.status!=='done');
+ const habits=data.habits.filter(h=>h.active);
+ let out=events.map(e=>`<div class="calendar-event"><div><strong>${esc(e.title)}</strong><small>${esc(e.time||'Sin hora')} · ${esc(e.type||'Actividad')}${e.notes?' · '+esc(e.notes):''}</small></div><div class="calendar-event-actions"><button class="btn ghost tiny" onclick="editCalendarEvent('${e.id}')">Editar</button><button class="btn ghost tiny" onclick="deleteCalendarEvent('${e.id}')">×</button></div></div>`).join('');
+ out+=goals.map(g=>`<div class="calendar-event"><div><strong>◆ ${esc(g.name)}</strong><small>Fecha objetivo · ${g.progress||0}% completado</small></div><span class="pill">Objetivo</span></div>`).join('');
+ if(habits.length)out+=`<div class="calendar-event"><div><strong>Seguimiento de hábitos</strong><small>${habits.filter(h=>isDone(h.id,key)).length} de ${habits.length} marcados como completados</small></div><button class="btn ghost tiny" onclick="showPage('habits')">Ver hábitos</button></div>`;
+ document.getElementById('calendarDayContent').innerHTML=out||'<div class="empty">No hay actividades para este día. Puedes añadir una con el botón superior.</div>';
+}
+function addCalendarEvent(date=selectedCalendarDateKey){
+ const title=prompt('Nombre de la actividad:');if(!title||!title.trim())return;
+ const eventDate=prompt('Fecha (AAAA-MM-DD):',date||today());if(!isValidDateKey(eventDate))return toast('Fecha no válida. Usa una fecha real con formato AAAA-MM-DD.');
+ const time=prompt('Hora (opcional, por ejemplo 17:30):','')||'';
+ const type=prompt('Tipo (Estudio, Personal, Deporte, Otro):','Personal')||'Personal';
+ const notes=prompt('Nota breve (opcional):','')||'';
+ data.calendarEvents??=[];data.calendarEvents.push({id:id(),title:title.trim(),date:eventDate,time,type,notes,created:today()});log('Actividad añadida al calendario: '+title.trim());persist();renderCalendar();toast('Actividad añadida');
+}
+function editCalendarEvent(eventId){
+ const e=(data.calendarEvents||[]).find(x=>x.id===eventId);if(!e)return;
+ const title=prompt('Editar actividad:',e.title);if(!title||!title.trim())return;
+ const date=prompt('Fecha (AAAA-MM-DD):',e.date);if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return toast('Fecha no válida.');
+ const time=prompt('Hora:',e.time||'')||'',type=prompt('Tipo:',e.type||'Personal')||'Personal',notes=prompt('Nota:',e.notes||'')||'';
+ Object.assign(e,{title:title.trim(),date,time,type,notes});persist();renderCalendar();toast('Actividad actualizada');
+}
+function deleteCalendarEvent(eventId){if(!confirm('¿Eliminar esta actividad?'))return;data.calendarEvents=(data.calendarEvents||[]).filter(e=>e.id!==eventId);persist();renderCalendar();toast('Actividad eliminada')}
+
+function resetData(){if(!confirm('¿Seguro que quieres borrar los datos locales de EVOLPER? Esta acción no se puede deshacer.'))return;if(!confirm('Última confirmación: ¿restablecer la aplicación?'))return;data=defaultData();persist();renderAll();toast('Aplicación restablecida')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function dayKey(offset=0){let d=new Date();d.setDate(d.getDate()-offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function weeklyStats(){
+ const active=data.habits.filter(h=>h.active),days=[];
+ for(let i=6;i>=0;i--){const k=dayKey(i),total=active.length,done=active.filter(h=>isDone(h.id,k)).length;days.push({key:k,total,done,pct:total?Math.round(done/total*100):0})}
+ const denom=days.reduce((s,d)=>s+d.total,0),num=days.reduce((s,d)=>s+d.done,0);
+ const perHabit=active.map(h=>{let total=0,done=0;days.forEach(d=>{if(data.checks[d.key]&&Object.prototype.hasOwnProperty.call(data.checks[d.key],h.id)){total++;if(data.checks[d.key][h.id])done++}});return {name:h.name,total,done,pct:total?Math.round(done/total*100):0}});
+ return {days,active,perHabit,pct:denom?Math.round(num/denom*100):0,tracked:denom,done:num};
+}
+function generateWeeklyReport(){
+ const s=weeklyStats(),journals=Object.keys(data.journals).filter(k=>k>=dayKey(6)&&k<=today()).sort();
+ const goals=data.goals.filter(g=>g.status!=='done'),best=[...s.perHabit].filter(x=>x.total>=2).sort((a,b)=>b.pct-a.pct)[0],needs=[...s.perHabit].filter(x=>x.total>=2).sort((a,b)=>a.pct-b.pct)[0];
+ let htmlOut=`<div class="score">${s.pct}%</div><div class="muted tiny">Cumplimiento registrado en los últimos 7 días · ${s.done} de ${s.tracked} registros completados</div>`;
+ htmlOut+=`<div class="insight-block"><strong>Actividad diaria</strong><ul class="report-list">${s.days.map(d=>`<li>${dateLabel(d.key)}: ${d.done}/${d.total} (${d.pct}%)</li>`).join('')}</ul></div>`;
+ htmlOut+=`<div class="insight-block"><strong>Diario</strong><p>${journals.length} día(s) con alguna reflexión esta semana.</p></div>`;
+ htmlOut+=`<div class="insight-block"><strong>Objetivos</strong><p>${goals.length} objetivo(s) siguen activos.</p></div>`;
+ if(best)htmlOut+=`<div class="insight-block"><strong class="insight-good">Hábito más constante</strong><p>${esc(best.name)}: ${best.pct}% en ${best.total} días con registro.</p></div>`;
+ if(needs&&needs.name!==best?.name)htmlOut+=`<div class="insight-block"><strong class="insight-warn">Hábito que merece revisión</strong><p>${esc(needs.name)}: ${needs.pct}%. Prueba a reducirlo a una versión más sencilla o cambiar cuándo lo haces.</p></div>`;
+ if(!s.tracked)htmlOut+='<p>Aún no hay suficientes registros de hábitos. Empieza a marcar tus hábitos durante la semana para obtener comparaciones.</p>';
+ document.getElementById('weeklyReport').innerHTML=htmlOut;
+ let patterns='';
+ if(best)patterns+=`<div class="insight-block">Tu registro más constante es <strong>${esc(best.name)}</strong> (${best.pct}%).</div>`;
+ if(needs&&needs.name!==best?.name)patterns+=`<div class="insight-block">El registro menos constante es <strong>${esc(needs.name)}</strong> (${needs.pct}%). Esto describe los datos, no tu capacidad.</div>`;
+ const weekdays=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+ const wd=Array.from({length:7},(_,i)=>({name:weekdays[i],total:0,done:0}));
+ s.days.forEach(d=>{let ix=new Date(d.key+'T12:00:00').getDay();wd[ix].total+=d.total;wd[ix].done+=d.done});
+ const dayBest=wd.filter(x=>x.total).sort((a,b)=>(b.done/b.total)-(a.done/a.total))[0];
+ if(dayBest)patterns+=`<div class="insight-block">En esta muestra, tu mejor día fue <strong>${dayBest.name}</strong> (${Math.round(dayBest.done/dayBest.total*100)}%). Se necesitan más semanas para confirmar si es un patrón estable.</div>`;
+ if(!patterns)patterns='Aún no hay suficientes datos para detectar patrones. Registra hábitos varios días.';
+ document.getElementById('patternReport').innerHTML=patterns;
+ window.evolperLastReport=document.getElementById('weeklyReport').innerText+'\n\nPatrones:\n'+document.getElementById('patternReport').innerText;
+}
+function monthKey(dateStr){return (dateStr||'').slice(0,7)}
+function monthLabel(key){const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('es-ES',{month:'long',year:'numeric'})}
+function monthHabitStats(key){
+ const active=data.habits.filter(h=>h.active),prefix=key+'-',keys=[];
+ for(let i=1;i<=31;i++){const d=key+'-'+String(i).padStart(2,'0');if(d<=today()&&data.checks[d])keys.push(d)}
+ let total=0,done=0;
+ const perHabit=active.map(h=>{let t=0,c=0;keys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(data.checks[k]||{},h.id)){t++;if(data.checks[k][h.id])c++}});total+=t;done+=c;return {name:h.name,total:t,done:c,pct:t?Math.round(c/t*100):0}});
+ return {keys,total,done,pct:total?Math.round(done/total*100):0,perHabit};
+}
+function renderLongTerm(){
+ const keys=[...new Set([...Object.keys(data.checks||{}).map(monthKey),...Object.keys(data.reviews||{})])].filter(k=>k&&k<=monthKey(today())).sort().slice(-6);
+ if(!keys.length){document.getElementById('longTermReport').innerHTML='Todavía no hay historial mensual suficiente. Registra hábitos y revisiones para empezar a construir tu evolución.';return}
+ const stats=keys.map(k=>({key:k,...monthHabitStats(k)}));
+ const rows=stats.map(s=>`<div class="insight-block"><strong>${esc(monthLabel(s.key))}</strong><p>${s.pct}% de cumplimiento registrado · ${s.done}/${s.total} marcas · ${s.keys.length} días con actividad</p></div>`).join('');
+ let trend='';
+ if(stats.length>=2){const a=stats[stats.length-2],b=stats[stats.length-1],delta=b.pct-a.pct;trend=`<div class="prompt">${delta>0?`Tus registros subieron ${delta} puntos porcentuales respecto al mes anterior.`:delta<0?`Tus registros bajaron ${Math.abs(delta)} puntos porcentuales respecto al mes anterior.`:'Tu porcentaje de registros se mantuvo igual respecto al mes anterior.'} Es una comparación de actividad registrada, no una valoración personal.</div>`}
+ const habitNames=data.habits.filter(h=>h.active);
+ let repeated=[];
+ habitNames.forEach(h=>{let vals=stats.map(s=>s.perHabit.find(p=>p.name===h.name)).filter(x=>x&&x.total>=3);if(vals.length>=2){const diff=vals[vals.length-1].pct-vals[0].pct;repeated.push({name:h.name,diff})}});
+ let patterns=repeated.sort((a,b)=>b.diff-a.diff).slice(0,3).map(x=>`<li>${esc(x.name)}: ${x.diff>0?'mejora de ':x.diff<0?'descenso de ':'sin cambio de '}${Math.abs(x.diff)} puntos entre los meses comparables.</li>`).join('');
+ document.getElementById('longTermReport').innerHTML=trend+rows+(patterns?`<div class="insight-block"><strong>Tendencias por hábito</strong><ul class="report-list">${patterns}</ul></div>`:'');
+}
+function generateMonthPlan(){
+ const s=weeklyStats(),weak=[...s.perHabit].filter(x=>x.total>=2).sort((a,b)=>a.pct-b.pct).slice(0,2),activeGoals=data.goals.filter(g=>g.status!=='done');
+ const minutes=Math.max(15,Math.min(1200,Number(document.getElementById('weeklyAvailable')?.value)||180));
+ const days=Math.max(3,Math.min(7,Number(document.getElementById('planningDays')?.value)||4));
+ const weeklyLoad=Math.round(minutes/days),ideas=[];
+ if(weak.length)weak.forEach(h=>ideas.push({title:`Revisar «${h.name}»`,detail:'Prueba una versión mínima y fácil de repetir. No intentes recuperar días anteriores.'}));
+ else ideas.push({title:'Consolidar tus hábitos',detail:'Escoge uno o dos hábitos prioritarios antes de añadir otros.'});
+ activeGoals.slice(0,3).forEach(g=>ideas.push({title:`Avanzar en «${g.name}»`,detail:`Progreso registrado: ${g.progress||0}%. Define un paso que puedas completar esta semana.`}));
+ if(!activeGoals.length)ideas.push({title:'Elegir un objetivo principal',detail:'Divídelo en cuatro hitos semanales pequeños y revisables.'});
+ const lastReview=Object.keys(data.reviews).sort().pop();
+ if(lastReview&&data.reviews[lastReview].improve)ideas.push({title:'Aplicar tu última revisión',detail:`Retoma esta nota: «${data.reviews[lastReview].improve}». Conviértela en una acción concreta.`});
+ const perDay=ideas.length?Math.max(10,Math.floor(weeklyLoad/Math.min(days,ideas.length))):weeklyLoad;
+ const content=`<div class="prompt">Con ${minutes} min/semana y ${days} días, la propuesta reserva aproximadamente ${weeklyLoad} min por día planificado. Es una estimación flexible, no una obligación.</div><ol class="report-list">${ideas.map((x,i)=>`<li><strong>${esc(x.title)}</strong><br>${esc(x.detail)}<br><span class="muted tiny">Bloque orientativo: ${perDay} min</span></li>`).join('')}</ol><div class="field"><label>Prioridad principal del mes</label><textarea id="monthPriority" placeholder="¿Qué quieres conseguir este mes?"></textarea></div><div class="field"><label>Primer paso concreto</label><input id="monthFirstStep" placeholder="Ej. El martes revisar el primer tema"></div><div class="field"><label>Distribución semanal propuesta</label><textarea id="monthSchedule">${Array.from({length:days},(_,i)=>`Día ${i+1}: ${perDay} min · ${ideas[i%ideas.length]?.title||'Revisión y planificación'}`).join('\n')}</textarea></div><button class="btn primary" onclick="saveMonthPlan()">Guardar plan en EVOLPER</button>`;
+ document.getElementById('monthPlan').innerHTML=content;
+}
+function saveMonthPlan(){
+ const priority=document.getElementById('monthPriority')?.value.trim()||'',step=document.getElementById('monthFirstStep')?.value.trim()||'',schedule=document.getElementById('monthSchedule')?.value.trim()||'';
+ if(!priority&&!step&&!schedule)return toast('Añade al menos una prioridad, un paso o una distribución.');
+ data.monthPlans??={};data.monthPlans[nextMonthKey()]={priority,step,schedule,created:today(),minutes:Number(document.getElementById('weeklyAvailable')?.value)||180,days:Number(document.getElementById('planningDays')?.value)||4};persist();toast('Plan mensual guardado');
+}
+function nextMonthKey(){let d=new Date();d.setDate(1);d.setMonth(d.getMonth()+1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function renderInsights(){
+ if(!document.getElementById('weeklyReport').dataset.ready){generateWeeklyReport();document.getElementById('weeklyReport').dataset.ready='1'}
+ renderLongTerm();
+ const plan=data.monthPlans?.[nextMonthKey()];
+ if(plan&&!document.getElementById('monthPlan').innerHTML.includes('monthPriority'))document.getElementById('monthPlan').innerHTML=`<div class="insight-block"><strong>Plan guardado para ${esc(nextMonthKey())}</strong><p>Prioridad: ${esc(plan.priority||'—')}</p><p>Primer paso: ${esc(plan.step||'—')}</p><p>Tiempo semanal: ${plan.minutes||'—'} min · ${plan.days||'—'} días</p><p>${esc(plan.schedule||'')}</p></div><button class="btn ghost" onclick="generateMonthPlan()">Rehacer propuesta</button>`;
+}
+function askLocalAssistant(){
+ const q=(document.getElementById('assistantQuestion').value||'').toLowerCase().trim(),s=weeklyStats(),activeGoals=data.goals.filter(g=>g.status!=='done');
+ let answer='';
+ const journals=Object.entries(data.journals||{}).sort((a,b)=>a[0].localeCompare(b[0]));
+ const journalText=journals.slice(-30).map(([k,v])=>Object.values(v||{}).join(' ')).join(' ').toLowerCase();
+ const themes=[{name:'energía y descanso',words:['cansad','sueño','dorm','energía','descans']},{name:'aprendizaje',words:['aprend','estudi','leí','leímos','pract']},{name:'organización',words:['organ','plan','prioridad','tiempo']},{name:'relaciones',words:['amig','famil','habl','equipo']},{name:'motivación',words:['motiv','ganas','ilusión','interés']}];
+ const found=themes.map(t=>({name:t.name,count:t.words.reduce((n,w)=>n+(journalText.match(new RegExp(w,'g'))||[]).length,0)})).filter(t=>t.count).sort((a,b)=>b.count-a.count);
+ if(!q)return toast('Escribe una pregunta.');
+ if(/semana|avance|progreso|informe/.test(q)){const low=[...s.perHabit].filter(x=>x.total).sort((a,b)=>a.pct-b.pct)[0];answer=`En los últimos siete días has registrado ${s.done} de ${s.tracked} hábitos posibles (${s.pct}%). ${low?`El hábito con menor porcentaje entre los que tienen registros es «${low.name}» (${low.pct}%).`:''} Este porcentaje describe tus marcas, no todo tu progreso personal.`}
+ else if(/patr[oó]n|reflex|diario|pensamiento|repit/.test(q)){answer=journals.length?`He revisado las palabras de tus ${journals.length} entradas guardadas. ${found.length?`Los temas que aparecen más en el texto son: ${found.slice(0,3).map(t=>`${t.name} (${t.count} coincidencias)`).join(', ')}.`:'No detecto palabras repetidas suficientes en las categorías básicas.'} Es una búsqueda de palabras, no una comprensión profunda del significado. Revisa las entradas para confirmar si el patrón tiene sentido.`:'Todavía no hay entradas en tu diario para analizar.'}
+ else if(/peor|cuesta|dif[ií]cil|olvid|h[aá]bito/.test(q)){const h=[...s.perHabit].filter(x=>x.total).sort((a,b)=>a.pct-b.pct)[0];answer=h?`Según tus marcas, «${h.name}» tiene el menor porcentaje (${h.pct}% en ${h.total} días registrados). Prueba a reducirlo a una versión de cinco minutos, cambiar el momento o vincularlo a una rutina que ya tengas. No necesitas compensar los días que no lo hiciste.`:'Aún no hay registros suficientes para comparar hábitos. Registra varios días antes de sacar conclusiones.'}
+ else if(/objetiv|meta|proyecto/.test(q)){answer=activeGoals.length?`Tienes ${activeGoals.length} objetivo(s) activo(s): ${activeGoals.map(g=>`${g.name} (${g.progress||0}%)`).join('; ')}. Para cada uno, concreta una acción pequeña que puedas terminar esta semana.`:'No tienes objetivos activos. Crea uno que sea claro y puedas dividir en pasos.'}
+ else if(/mes|plan|planificar|pr[oó]xim/.test(q)){answer='Abre «Preparar plan del mes siguiente». Puedes indicar minutos semanales y días disponibles. EVOLPER distribuirá pasos orientativos usando tus hábitos y objetivos guardados.'}
+ else if(/constan|mejor|fuerte|funciona/.test(q)){const h=[...s.perHabit].filter(x=>x.total).sort((a,b)=>b.pct-a.pct)[0];answer=h?`Tu hábito con mayor constancia registrada esta semana es «${h.name}» (${h.pct}% en ${h.total} días). Piensa qué condiciones te han ayudado a mantenerlo y si puedes reutilizarlas en otro hábito.`:'Aún no hay datos suficientes. Marca tus hábitos durante varios días para encontrar qué está funcionando.'}
+ else{answer='Puedo analizar tus avances semanales, comparar meses, buscar temas repetidos en tu diario, revisar hábitos y objetivos, o ayudarte a preparar el próximo mes. Prueba: «¿Qué patrón aparece en mi diario?» o «¿Cuál es mi hábito más constante?». Mi análisis es local y basado en reglas, no una IA generativa.'}
+ document.getElementById('assistantAnswer').innerHTML=`<strong>Respuesta de EVOLPER</strong><div class="assistant-answer">${esc(answer)}</div>`;
+}
+function exportReport(){
+ if(!window.evolperLastReport)generateWeeklyReport();
+ const textContent='EVOLPER · INFORME DE EVOLUCIÓN\n'+(window.evolperLastReport||'')+'\n\nEvolución mensual:\n'+(document.getElementById('longTermReport')?.innerText||'');
+ const blob=new Blob([textContent],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'),url=URL.createObjectURL(blob);
+ a.href=url;a.download='evolper-informe-'+today()+'.txt';a.click();URL.revokeObjectURL(url);toast('Informe exportado');
+}
+
+function renderAll(){renderHome();renderHabits();renderGoals();renderReviews();renderGamification();if(document.getElementById('page-insights')?.classList.contains('active')){document.getElementById('weeklyReport').dataset.ready='';renderInsights()}if(document.getElementById('page-calendar')?.classList.contains('active'))renderCalendar()}
+renderAll();renderGamification();
+</script>
+
+<script>
+// La instalación PWA requiere servir EVOLPER desde HTTPS o localhost.
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('EVOLPER: no se pudo activar el modo instalable',err)));
+}
+</script>
+</body></html>
